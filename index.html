@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ASAHI 朝光 · 豚屋</title>
+    <meta name="description" content="滨田朝光（ASAHI）非官方粉丝应援站「豚屋」：基本档案、自作曲、TMI 趣事、图集与同款分享。">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@300;400;500;700&family=Noto+Serif+SC:wght@400;600;700&display=swap" rel="stylesheet">
@@ -30,9 +31,7 @@
 
         body {
             font-family: 'Noto Sans SC', sans-serif;
-            background: url('aasahi/asahi6.jpg') no-repeat;
-            background-size: cover;
-            background-position: center;
+            background: var(--warm-white);
             min-height: 100vh;
             line-height: 1.8;
             overflow-x: hidden;
@@ -806,29 +805,25 @@
         <div class="sidebar-logo">
             <div class="sidebar-logo-icon">🤖</div>
             <h1>ASAHI</h1>
-            <p>✨ 豚屋 ✨</p>
+            <p data-i18n="sidebar_house">✨ 豚屋 ✨</p>
         </div>
 
         <ul class="sidebar-nav">
-            <li><a href="#home" class="active"><i class="fas fa-home"></i> 首页</a></li>
-            <li><a href="#profile"><i class="fas fa-user"></i> 萨的简介</a></li>
-            <li><a href="#works"><i class="fas fa-music"></i> 作品</a></li>
-            <li><a href="#tmi"><i class="fas fa-lightbulb"></i> TMI 趣事</a></li>
-            <li><a href="#gallery"><i class="fas fa-images"></i> 图集</a></li>
-            <li><a href="#same"><i class="fas fa-heart"></i> 同款分享</a></li>
+            <li><a href="#home" class="active"><i class="fas fa-home"></i> <span data-i18n="nav_home">首页</span></a></li>
+            <li><a href="#profile"><i class="fas fa-user"></i> <span data-i18n="nav_profile">萨的简介</span></a></li>
+            <li><a href="#works"><i class="fas fa-music"></i> <span data-i18n="nav_works">作品</span></a></li>
+            <li><a href="#tmi"><i class="fas fa-lightbulb"></i> <span data-i18n="nav_tmi">TMI 趣事</span></a></li>
+            <li><a href="#gallery"><i class="fas fa-images"></i> <span data-i18n="nav_gallery">图集</span></a></li>
+            <li><a href="#same"><i class="fas fa-heart"></i> <span data-i18n="nav_same">同款分享</span></a></li>
         </ul>
 
         <div class="sidebar-footer">
-            <p>非官方粉丝站<br>仅供分享与记录</p>
-            <div class="language-dropdown">
-                <button id="language-btn">🌐 中文 ▼</button>
-
-                <div id="language-menu" class="language-menu">
-                    <button onclick="setLanguage('zh')">中文</button>
-                    <button onclick="setLanguage('en')">English</button>
-                    <button onclick="setLanguage('ko')">한국어</button>
-                    <button onclick="setLanguage('ja')">日本語</button>
-                </div>
+            <p><span data-i18n="sidebar_note1">非官方粉丝站</span><br><span data-i18n="sidebar_note2">仅供分享与记录</span></p>
+            <div class="language-switch">
+                <button type="button" class="lang-btn active" data-lang="zh" onclick="setLanguage('zh')">中文</button>
+                <button type="button" class="lang-btn" data-lang="en" onclick="setLanguage('en')">English</button>
+                <button type="button" class="lang-btn" data-lang="ko" onclick="setLanguage('ko')">한국어</button>
+                <button type="button" class="lang-btn" data-lang="ja" onclick="setLanguage('ja')">日本語</button>
             </div>
         </div>
     </aside>
@@ -839,7 +834,7 @@
         <!-- 首页 / Hero -->
         <section class="hero" id="home">
             <div class="hero-image-wrapper">
-                <img src="1.jpg" alt="Asahi">
+                <img src="1.jpg" alt="ASAHI" fetchpriority="high" decoding="async">
             </div>
             <div class="hero-content">
                 <div class="hero-badge">
@@ -849,21 +844,21 @@
                 <h1 class="hero-title">
                     <span data-i18n="hero_hello">你好~</span><br>
                     <span data-i18n="hero_welcome">欢迎来到</span><br>
-                    <span><span data-i18n="hero_name">滨田朝光</span>的豚屋🤖</span>
+                    <span data-i18n="hero_name">滨田朝光的豚屋🤖</span>
                 </h1>
                 <p class="hero-tagline">HAMADA ASAHI</p>
                 <p class="hero-desc">
-                    欢迎来到豚屋！<br>
-                    这里收录了滨田朝光成长的一点一滴 ✨
+                    <span data-i18n="hero_desc1">欢迎来到豚屋！</span><br>
+                    <span data-i18n="hero_desc2">这里收录了滨田朝光成长的一点一滴 ✨</span>
                 </p>
                 <div class="hero-tags">
-                    <span class="hero-tag"> 豚屋 </span>
+                    <span class="hero-tag" data-i18n="hero_tag_house">豚屋</span>
                     <span class="hero-tag"> 📷 </span>
                     <span class="hero-tag"> 🎸 </span>
                 </div>
             </div>
             <div class="hero-scroll" onclick="document.getElementById('profile').scrollIntoView({behavior:'smooth'})">
-                <span>向下滚动</span>
+                <span data-i18n="scroll_down">向下滚动</span>
                 <i class="fas fa-chevron-down"></i>
             </div>
         </section>
@@ -871,71 +866,79 @@
         <!-- 个人简介 -->
         <section class="profile-section" id="profile">
             <div class="section-header fade-in">
-                <p class="section-label">About asahi</p>
-                <h2 class="section-title">萨的简介</h2>
-                <p class="section-desc">人生是为了幸福而活着</p>
+                <p class="section-label">About ASAHI</p>
+                <h2 class="section-title" data-i18n="profile_title">萨的简介</h2>
+                <p class="section-desc" data-i18n="profile_desc">人生是为了幸福而活着</p>
             </div>
             <div class="profile-layout">
                 <div class="profile-photo-card fade-in">
-                    <img src="2.jpg" alt="Asahi 舞台照">
+                    <img src="2.jpg" alt="Asahi 舞台照" loading="lazy" decoding="async">
                     <div class="profile-photo-overlay">
-                        <p>"我想创作出能让人们在疲惫时感到安慰的音乐"</p>
+                        <p data-i18n="profile_photo_quote">"我想创作出能让人们在疲惫时感到安慰的音乐"</p>
                     </div>
                 </div>
                 <div class="profile-info fade-in">
                     <div class="profile-card">
-                        <h4>基本档案</h4>
+                        <h4 data-i18n="profile_card_title">基本档案</h4>
                         <div class="profile-info-grid">
                             <div class="info-item">
-                                <span class="info-label">本名</span>
-                                <span class="info-value">滨田朝光</span>
+                                <span class="info-label" data-i18n="info_name">本名</span>
+                                <span class="info-value" data-i18n="info_name_v">滨田朝光</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">艺名</span>
-                                <span class="info-value">ASAHI</span>
+                                <span class="info-label" data-i18n="info_stage">艺名</span>
+                                <span class="info-value" data-i18n="info_stage_v">ASAHI</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">生日</span>
-                                <span class="info-value">2001.08.20</span>
+                                <span class="info-label" data-i18n="info_birth">生日</span>
+                                <span class="info-value" data-i18n="info_birth_v">2001.08.20</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">血型</span>
-                                <span class="info-value">AB型</span>
+                                <span class="info-label" data-i18n="info_blood">血型</span>
+                                <span class="info-value" data-i18n="info_blood_v">AB型</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">MBTI</span>
-                                <span class="info-value">INFP</span>
+                                <span class="info-label" data-i18n="info_mbti">MBTI</span>
+                                <span class="info-value" data-i18n="info_mbti_v">INFP</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">昵称</span>
-                                <span class="info-value">小光 / 朝光 / 萨 / 小啤</span>
+                                <span class="info-label" data-i18n="info_nick">昵称</span>
+                                <span class="info-value" data-i18n="info_nick_v">小光 / 朝光 / 萨 / 小啤</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">定位</span>
-                                <span class="info-value">Vocal / 作曲</span>
+                                <span class="info-label" data-i18n="info_role">定位</span>
+                                <span class="info-value" data-i18n="info_role_v">Vocal / 作曲</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">出生地</span>
-                                <span class="info-value">日本大阪</span>
+                                <span class="info-label" data-i18n="info_birthplace">出生地</span>
+                                <span class="info-value" data-i18n="info_birthplace_v">日本大阪</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">所属社</span>
-                                <span class="info-value">YG Entertainment</span>
+                                <span class="info-label" data-i18n="info_agency">所属社</span>
+                                <span class="info-value" data-i18n="info_agency_v">YG Entertainment</span>
                             </div>
                             <div class="info-item">
-                                <span class="info-label">出道日</span>
-                                <span class="info-value">2020.08.07</span>
+                                <span class="info-label" data-i18n="info_debut">出道日</span>
+                                <span class="info-value" data-i18n="info_debut_v">2020.08.07</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-i18n="info_height">身高</span>
+                                <span class="info-value" data-i18n="info_height_v">172 cm</span>
+                            </div>
+                            <div class="info-item">
+                                <span class="info-label" data-i18n="info_zodiac">星座</span>
+                                <span class="info-value" data-i18n="info_zodiac_v">狮子座</span>
                             </div>
                         </div>
                         <div class="profile-tags">
-                            <span class="profile-tag">复古</span>
-                            <span class="profile-tag">文艺</span>
-                            <span class="profile-tag">日男</span>
-                            <span class="profile-tag">爷爷</span>
+                            <span class="profile-tag" data-i18n="tag_retro">复古</span>
+                            <span class="profile-tag" data-i18n="tag_artsy">文艺</span>
+                            <span class="profile-tag" data-i18n="tag_jp">日男</span>
+                            <span class="profile-tag" data-i18n="tag_grandpa">爷爷</span>
                         </div>
                     </div>
                     <div class="profile-quote fade-in">
-                        "朝光是去做就能做好的孩子。"
+                        <span data-i18n="profile_quote">"朝光是去做就能做好的孩子。"</span>
                     </div>
                 </div>
             </div>
@@ -945,8 +948,8 @@
         <section class="works-section" id="works">
             <div class="section-header fade-in">
                 <p class="section-label">Discography</p>
-                <h2 class="section-title">自作曲</h2>
-                <p class="section-desc">天才作曲家——滨田朝光</p>
+                <h2 class="section-title" data-i18n="works_title">自作曲</h2>
+                <p class="section-desc" data-i18n="works_desc">天才作曲家——滨田朝光</p>
             </div>
             <div class="works-grid">
                 <div class="work-card fade-in">
@@ -954,9 +957,9 @@
                     <h3 class="work-title">ORANGE</h3>
                     <p class="work-year">2020.11.06</p>
                     <div class="work-tags">
-                        <span class="work-tag">自作曲</span>
-                        <span class="work-tag">THE FIRST STEP:CHAPTER THREE</span>
-                        <a href="https://www.bilibili.com/video/BV17D4y1R7pd?t=7.1" target="_blank">点击播放orange</a >
+                        <span class="work-tag" data-i18n="work_self">自作曲</span>
+                        <span class="work-tag">THE FIRST STEP: CHAPTER THREE</span>
+                        <a class="play-link" href="https://www.bilibili.com/video/BV17D4y1R7pd?t=7.1" target="_blank" rel="noopener" data-i18n="play_orange">▶ 播放 ORANGE</a>
                     </div>
                 </div>
                 <div class="work-card fade-in">
@@ -964,9 +967,9 @@
                     <h3 class="work-title">EVERYDAY</h3>
                     <p class="work-year">2021.08.06</p>
                     <div class="work-tags">
-                        <span class="work-tag">自作曲</span>
-                        <span class="work-tag">Special song for fans</span>
-                        <a href="https://www.bilibili.com/video/BV1x341177vS?t=3.4" target="_blank">点击播放everyday</a >
+                        <span class="work-tag" data-i18n="work_self">自作曲</span>
+                        <span class="work-tag" data-i18n="work_fansong">粉丝特别曲</span>
+                        <a class="play-link" href="https://www.bilibili.com/video/BV1x341177vS?t=3.4" target="_blank" rel="noopener" data-i18n="play_everyday">▶ 播放 EVERYDAY</a>
                     </div>
                 </div>
                 <div class="work-card fade-in">
@@ -974,19 +977,20 @@
                     <h3 class="work-title">THANK YOU</h3>
                     <p class="work-year">2022.10.04</p>
                     <div class="work-tags">
-                        <span class="work-tag">参与制作</span>
-                        <span class="work-tag">THE SECOND STEP:CHAPTER TWO</span>
-                        <a href="https://www.bilibili.com/video/BV1Xw4m1Q7EM?t=6.7" target="_blank">点击播放thank you</a >
+                        <span class="work-tag" data-i18n="work_part">参与制作</span>
+                        <span class="work-tag">THE SECOND STEP: CHAPTER TWO</span>
+                        <span class="work-tag" data-i18n="work_unit_haruto">ASAHI × HARUTO 小分队</span>
+                        <a class="play-link" href="https://www.youtube.com/watch?v=cyrGAnZUp1U" target="_blank" rel="noopener" data-i18n="play_thankyou">▶ 播放 THANK YOU</a>
                     </div>
                 </div>
                 <div class="work-card fade-in">
                     <span class="work-emoji">☪️</span>
                     <h3 class="work-title">FANTASY</h3>
-                    <p class="work-year">unknown</p>
+                    <p class="work-year" data-i18n="fantasy_year">2020 年公开片段</p>
                     <div class="work-tags">
-                        <span class="work-tag">参与制作</span>
-                        <span class="work-tag">未发布</span>
-                        <a href="https://youtu.be/IJG5YqMrS-M?si=GPnT4lYf57NkFJH8" target="_blank">点击播放fantasy</a >
+                        <span class="work-tag" data-i18n="work_self">自作曲</span>
+                        <span class="work-tag" data-i18n="work_unreleased">未正式发行</span>
+                        <span class="work-tag" data-i18n="fantasy_note">《3分钟TREASURE》工作标题 demo</span>
                     </div>
                 </div>
                 <div class="work-card fade-in">
@@ -994,39 +998,48 @@
                     <h3 class="work-title">病</h3>
                     <p class="work-year">2023.07.28</p>
                     <div class="work-tags">
-                        <span class="work-tag">参与制作</span>
+                        <span class="work-tag" data-i18n="work_part">参与制作</span>
                         <span class="work-tag">REBOOT</span>
-                        <a href="https://www.bilibili.com/video/BV1sR4y1Z7nR?t=10.6" target="_blank">点击播放病</a >
+                        <a class="play-link" href="https://www.bilibili.com/video/BV1sR4y1Z7nR?t=10.6" target="_blank" rel="noopener" data-i18n="play_yamai">▶ 播放 病 (LOVESICK)</a>
                     </div>
                 </div>
                 <div class="work-card fade-in">
                     <span class="work-emoji">🧊</span>
                     <h3 class="work-title">COLD</h3>
-                    <p class="work-year">unknown</p>
+                    <p class="work-year" data-i18n="cold_year">2019 年公开片段</p>
                     <div class="work-tags">
-                        <span class="work-tag">参与制作</span>
-                        <span class="work-tag">未发布</span>
-                        <a href="https://youtu.be/riTXXaq2Cm4?si=9BYcLe4Epemam7pw" target="_blank">点击播放cold</a >
+                        <span class="work-tag" data-i18n="work_self">自作曲</span>
+                        <span class="work-tag" data-i18n="work_unreleased">未正式发行</span>
+                        <span class="work-tag" data-i18n="cold_note">出道前 demo · HARUTO 演唱</span>
                     </div>
                 </div>
                 <div class="work-card fade-in">
                     <span class="work-emoji">💎</span>
                     <h3 class="work-title">LOGO SONG</h3>
-                    <p class="work-year">unknown</p>
+                    <p class="work-year" data-i18n="logo_year">2020 年公开片段</p>
                     <div class="work-tags">
-                        <span class="work-tag">参与制作</span>
-                        <span class="work-tag">未发布</span>
-                        <a href="https://youtu.be/i6dKgM9RFLA?si=8zghJRMAMr6wsUgG" target="_blank">点击播放logo song</a >
+                        <span class="work-tag" data-i18n="work_part">参与制作</span>
+                        <span class="work-tag" data-i18n="work_unreleased">未正式发行</span>
+                        <span class="work-tag" data-i18n="logo_note">《3分钟TREASURE》主题曲 · 与 JUNKYU 合作</span>
                     </div>
                 </div>
                 <div class="work-card fade-in">
                     <span class="work-emoji">🍃</span>
                     <h3 class="work-title">CLAP!</h3>
-                    <p class="work-year">2023.07.28</p>
+                    <p class="work-year">2022.10.04</p>
                     <div class="work-tags">
-                        <span class="work-tag">参与制作</span>
-                        <span class="work-tag">REBOOT</span>
-                        <a href="https://www.bilibili.com/video/BV16yWfenE7Z?t=3.5" target="_blank">点击播放clap!</a >
+                        <span class="work-tag" data-i18n="work_part">参与制作</span>
+                        <span class="work-tag">THE SECOND STEP: CHAPTER TWO</span>
+                        <a class="play-link" href="https://www.bilibili.com/video/BV16yWfenE7Z?t=3.5" target="_blank" rel="noopener" data-i18n="play_clap">▶ 播放 CLAP!</a>
+                    </div>
+                </div>
+                <div class="work-card fade-in">
+                    <span class="work-emoji">🌃</span>
+                    <h3 class="work-title">LAST NIGHT</h3>
+                    <p class="work-year">2024.12.05</p>
+                    <div class="work-tags">
+                        <span class="work-tag" data-i18n="work_lyrics">参与作词</span>
+                        <span class="work-tag" data-i18n="lastnight_note">数字单曲</span>
                     </div>
                 </div>
                 <div class="work-card fade-in">
@@ -1034,14 +1047,14 @@
                     <h3 class="work-title">YELLOW</h3>
                     <p class="work-year">2025.03.07</p>
                     <div class="work-tags">
-                        <span class="work-tag">自作曲</span>
+                        <span class="work-tag" data-i18n="work_self">自作曲</span>
                         <span class="work-tag">PLEASURE</span>
-                        <a href="https://www.bilibili.com/video/BV1Ei9yYvEQx?t=5.5" target="_blank">点击播放yellow</a >
+                        <a class="play-link" href="https://www.bilibili.com/video/BV1Ei9yYvEQx?t=5.5" target="_blank" rel="noopener" data-i18n="play_yellow">▶ 播放 YELLOW</a>
                     </div>
                 </div>
             </div>
             <div class="section-photo fade-in">
-                <img src="3.jpg" alt="Asahi 笑容">
+                <img src="3.jpg" alt="Asahi 笑容" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -1049,84 +1062,85 @@
         <section class="tmi-section" id="tmi">
             <div class="section-header fade-in">
                 <p class="section-label">TMI</p>
-                <h2 class="section-title">关于Asahi的tmi</h2>
-                <p class="section-desc">幸福的曙光是朝光</p>
+                <h2 class="section-title" data-i18n="tmi_title">关于 ASAHI 的 TMI</h2>
+                <p class="section-desc" data-i18n="tmi_desc">幸福的曙光是朝光</p>
             </div>
             <div class="tmi-timeline">
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">👀</div>
                     <div class="tmi-content">
                         <span class="tmi-category">1</span>
-                        <p class="tmi-text">♡︎视力-5.5</p>
-                        <a href="https://weibo.com/7482376719/Jy988dqJT" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi1">♡︎近视约 550 度</p>
+                        <a href="https://weibo.com/7482376719/Jy988dqJT" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">🥬</div>
                     <div class="tmi-content">
                         <span class="tmi-category">2</span>
-                        <p class="tmi-text">♡︎讨厌吃蔬菜，尤其西红柿</p>
-                        <a href="https://weibo.com/7482376719/Mds7Vp4gG" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi2">♡︎讨厌吃蔬菜，尤其西红柿</p>
+                        <a href="https://weibo.com/7482376719/Mds7Vp4gG" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">🌅</div>
                     <div class="tmi-content">
                         <span class="tmi-category">3</span>
-                        <p class="tmi-text">♡︎有酒窝，长得像妈妈</p>
-                        <a href="https://weibo.com/7482376719/Mds3qaMK0" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi3">♡︎有酒窝，长得像妈妈</p>
+                        <a href="https://weibo.com/7482376719/Mds3qaMK0" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">⚽️</div>
                     <div class="tmi-content">
                         <span class="tmi-category">4</span>
-                        <p class="tmi-text">♡︎大阪足球小将</p>
-                        <a href="https://weibo.com/3754271322/IvrN8ApIJ" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi4">♡︎大阪足球小将</p>
+                        <a href="https://weibo.com/3754271322/IvrN8ApIJ" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">🎨</div>
                     <div class="tmi-content">
                         <span class="tmi-category">5</span>
-                        <p class="tmi-text">♡︎是很会画画的日本人</p>
-                        <a href="https://weibo.com/6114699928/PaCDseAr8" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi5">♡︎是很会画画的日本人</p>
+                        <a href="https://weibo.com/6114699928/PaCDseAr8" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">🤖</div>
                     <div class="tmi-content">
                         <span class="tmi-category">6</span>
-                        <p class="tmi-text">♡︎被粉丝称为机器人</p>
-                        <a href="https://weibo.com/5667022684/Q2iKTnXtD" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi6">♡︎被粉丝称为机器人</p>
+                        <a href="https://weibo.com/5667022684/Q2iKTnXtD" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">🖨️</div>
                     <div class="tmi-content">
                         <span class="tmi-category">7</span>
-                        <p class="tmi-text">♡︎在工厂打过一天工</p>
-                        <a href="https://weibo.com/7482376719/JuVoXE7Rr" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi7">♡︎在工厂打过一天工</p>
+                        <a href="https://weibo.com/7482376719/JuVoXE7Rr" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                 <div class="tmi-item fade-in">
                     <div class="tmi-icon">🎤</div>
                     <div class="tmi-content">
                         <span class="tmi-category">8</span>
-                        <p class="tmi-text">♡︎成为歌手的契机：小时候和妈妈一起去看iKON演唱会，BOBBY前辈跟自己招手，觉得很神奇，就有了“我也要成为这样的人”这种想法</p>
-                        <a href="https://weibo.com/7482376719/JivlU7lbD" target="_blank">点击查看</a >
+                        <p class="tmi-text" data-i18n="tmi8">♡︎成为歌手的契机：小时候和妈妈一起去看iKON演唱会，BOBBY前辈跟自己招手，觉得很神奇，就有了“我也要成为这样的人”这种想法</p>
+                        <a href="https://weibo.com/7482376719/JivlU7lbD" target="_blank" rel="noopener" class="view-link" data-i18n="view_source">查看出处 ↗</a>
                     </div>
                 </div>
                  <div class="tmi-item fade-in">
                     <div class="tmi-icon">💞</div>
                     <div class="tmi-content">
                         <span class="tmi-category">9</span>
-                        <a href="https://m.weibo.cn/c/wbox?id=wqh75bb2ni&appName=%E6%96%87%E7%AB%A0%E4%B8%93%E6%A0%8F&appIcon=&topNavMode=0&cid=4597891066193699&click_from=share" target="_blank">click here to get more tmi</a >
+                        <p class="tmi-text" data-i18n="tmi9">♡︎每 10 分钟涂一次润唇膏，赶行程时钱包、香水、润唇膏、AirPods 一样都不能少</p>
+                        <a href="https://m.weibo.cn/c/wbox?id=wqh75bb2ni&appName=%E6%96%87%E7%AB%A0%E4%B8%93%E6%A0%8F&appIcon=&topNavMode=0&cid=4597891066193699&click_from=share" target="_blank" rel="noopener" class="view-link" data-i18n="tmi_more">更多 TMI 合集 ↗</a>
                     </div>
                 </div>
             </div>
             <div class="section-photo fade-in">
-                <img src="4.jpg" alt="Asahi 后台照">
+                <img src="4.jpg" alt="Asahi 后台照" loading="lazy" decoding="async">
             </div>
         </section>
 
@@ -1134,78 +1148,86 @@
         <section class="gallery-section" id="gallery">
             <div class="section-header fade-in">
                 <p class="section-label">Gallery</p>
-                <h2 class="section-title">关于Asahi的合集</h2>
-                <p class="section-desc">透过镜头，看见他眼中的世界</p>
+                <h2 class="section-title" data-i18n="gallery_title">关于 ASAHI 的合集</h2>
+                <p class="section-desc" data-i18n="gallery_desc">透过镜头，看见他眼中的世界</p>
             </div>
             <div class="gallery-grid">
                 <div class="gallery-item fade-in">
-                    <a href="https://youtube.com/playlist?list=PLp1J-9R_K8jzblT6LyLetwZVQ4c2zbzJg&si=7o8ggXQnxQ_a_ss9" target="_blank">
-                        <img src="b1.jpg" alt="Asahi 舞蹈">
+                    <a href="https://youtube.com/playlist?list=PLp1J-9R_K8jzblT6LyLetwZVQ4c2zbzJg&si=7o8ggXQnxQ_a_ss9" target="_blank" rel="noopener">
+                        <img src="b1.jpg" alt="ASAHI 舞蹈直拍" loading="lazy" decoding="async">
                     </a >
-                    <div class="gallery-overlay">舞蹈直拍</div>
+                    <div class="gallery-overlay" data-i18n="gallery_dance">舞蹈直拍</div>
                 </div>
                 <div class="gallery-item fade-in">
-                    <a href="https://m.weibo.cn/c/wbox?id=wqh75bb2ni&appName=%E6%96%87%E7%AB%A0%E4%B8%93%E6%A0%8F&appIcon=&topNavMode=0&cid=4606212992769315&click_from=share" target="_blank">
-                        <img src="b2.jpg" alt="Asahi 玩偶" class="gallery-top">
+                    <a href="https://m.weibo.cn/c/wbox?id=wqh75bb2ni&appName=%E6%96%87%E7%AB%A0%E4%B8%93%E6%A0%8F&appIcon=&topNavMode=0&cid=4606212992769315&click_from=share" target="_blank" rel="noopener">
+                        <img src="b2.jpg" alt="ASAHI 小时候" class="gallery-top" loading="lazy" decoding="async">
                     </a>
-                    <div class="gallery-overlay">小时候</div>
+                    <div class="gallery-overlay" data-i18n="gallery_child">小时候</div>
                 </div>
                 <div class="gallery-item fade-in">
-                    <a href="https://weibo.com/6505455038/5313439712937904" target="_blank">
-                        <img src="b3.jpg" alt="Asahi 自拍">
+                    <a href="https://weibo.com/6505455038/5313439712937904" target="_blank" rel="noopener">
+                        <img src="b3.jpg" alt="ASAHI 日常自拍" loading="lazy" decoding="async">
                     </a>
-                    <div class="gallery-overlay">旅行合集</div>
+                    <div class="gallery-overlay" data-i18n="gallery_selfie">日常自拍</div>
                 </div>
             </div>
-            <p class="gallery-hint">点击图片可跳转链接~持续更新中</p>
+            <p class="gallery-hint" data-i18n="gallery_hint">点击图片可跳转链接~持续更新中</p>
         </section>
 
         <!-- 同款分享 -->
         <section class="same-section" id="same">
             <div class="section-header fade-in">
                 <p class="section-label">Favorites</p>
-                <h2 class="section-title">同款分享</h2><p class="section-desc">那些陪伴他创作与生活的事物</p>
+                <h2 class="section-title" data-i18n="same_title">同款分享</h2><p class="section-desc" data-i18n="same_desc">那些陪伴他创作与生活的事物</p>
             </div>
             <div class="same-grid">
                 <div class="same-card fade-in">
                     <div class="same-icon">📹</div>
-                    <h3 class="same-name">sony wx5</h3>
-                    <p class="same-category">ccd ·相机</p>
+                    <h3 class="same-name" data-i18n="same1_name">Sony WX5</h3>
+                    <p class="same-category" data-i18n="same1_cat">CCD · 相机</p>
+                    <p class="same-note" data-i18n="same1_note">复古 CCD，记录日常的氛围感神器</p>
                 </div>
                 <div class="same-card fade-in">
                     <div class="same-icon">📷</div>
-                    <h3 class="same-name">佳能Autoboy panorama</h3>
-                    <p class="same-category">相机 · 胶片机</p>
+                    <h3 class="same-name" data-i18n="same2_name">佳能 Autoboy Panorama</h3>
+                    <p class="same-category" data-i18n="same2_cat">相机 · 胶片机</p>
+                    <p class="same-note" data-i18n="same2_note">全景胶片机，文艺青年的心头好</p>
                 </div>
                 <div class="same-card fade-in">
                     <div class="same-icon">🎧</div>
-                    <h3 class="same-name">Airpods Max2</h3>
-                    <p class="same-category">耳机 · 降噪</p>
+                    <h3 class="same-name" data-i18n="same3_name">AirPods Max</h3>
+                    <p class="same-category" data-i18n="same3_cat">耳机 · 降噪</p>
+                    <p class="same-note" data-i18n="same3_note">作曲和赶行程时的降噪搭档</p>
                 </div>
                 <div class="same-card fade-in">
                     <div class="same-icon">👕</div>
-                    <h3 class="same-name">umbro</h3>
-                    <p class="same-category">asahi代言</p>
+                    <h3 class="same-name" data-i18n="same4_name">Umbro</h3>
+                    <p class="same-category" data-i18n="same4_cat">ASAHI 代言</p>
+                    <p class="same-note" data-i18n="same4_note">他代言的运动品牌，私服出镜率很高</p>
                 </div>
                 <div class="same-card fade-in">
                     <div class="same-icon">🧼</div>
-                    <h3 class="same-name">Aēsop-Tacit</h3>
-                    <p class="same-category">香水 · 大牌</p>
+                    <h3 class="same-name" data-i18n="same5_name">Aēsop Tacit</h3>
+                    <p class="same-category" data-i18n="same5_cat">香水</p>
+                    <p class="same-note" data-i18n="same5_note">随身携带的香水，清冷木质调</p>
                 </div>
                 <div class="same-card fade-in">
                     <div class="same-icon">🕶️</div>
-                    <h3 class="same-name">gentle monster dua01</h3>
-                    <p class="same-category">墨镜 · 太阳镜</p>
+                    <h3 class="same-name" data-i18n="same6_name">Gentle Monster Dua 01</h3>
+                    <p class="same-category" data-i18n="same6_cat">墨镜 · 太阳镜</p>
+                    <p class="same-note" data-i18n="same6_note">机场和日常造型里的常客</p>
                 </div>
                 <div class="same-card fade-in">
                     <div class="same-icon">🧣</div>
-                    <h3 class="same-name">Hender Scheme</h3>
-                    <p class="same-category">围巾 · 生活</p>
+                    <h3 class="same-name" data-i18n="same7_name">Hender Scheme</h3>
+                    <p class="same-category" data-i18n="same7_cat">围巾 · 生活</p>
+                    <p class="same-note" data-i18n="same7_note">日潮爱好者的手工皮具品牌</p>
                 </div>
                 <div class="same-card fade-in">
                     <div class="same-icon">👟️</div>
-                    <h3 class="same-name">asics NIMBUS 10.1</h3>
-                    <p class="same-category">鞋子 · 运动</p>
+                    <h3 class="same-name" data-i18n="same8_name">ASICS NIMBUS 10.1</h3>
+                    <p class="same-category" data-i18n="same8_cat">鞋子 · 运动</p>
+                    <p class="same-note" data-i18n="same8_note">复古跑鞋，宽松穿搭的好伙伴</p>
                 </div>
             </div>
         </section>
@@ -1217,20 +1239,20 @@
         <div class="footer-content">
             <div class="footer-logo">ALL FOR ASAHI</div>
             <p class="footer-desc">
-                作者有话说：<br>
-                这是一个由粉丝自发建立的非官方应援站<br>
-                所有内容仅供分享与记录，不含任何商业用途<br>
-                部分链接会跳转youtube需要vpn~<br>
-                如果有任何错误的地方，请私信我修改(●'◡'●)
+                <span data-i18n="footer_line1">作者有话说：</span><br>
+                <span data-i18n="footer_line2">这是一个由粉丝自发建立的非官方应援站</span><br>
+                <span data-i18n="footer_line3">所有内容仅供分享与记录，不含任何商业用途</span><br>
+                <span data-i18n="footer_line4">部分链接会跳转 YouTube，可能需要 VPN~</span><br>
+                <span data-i18n="footer_line5">如果有任何错误的地方，欢迎小红书私信 @SOLSTICE 告诉我修改 (●'◡'●)</span>
             </p>
             <div class="footer-social">
-                <a href="https://x.com/treasuremembers?s=20" target="_blank" title="Twitter"><i class="fab fa-twitter"></i></a>
-                <a href="https://www.instagram.com/yg_treasure_official?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>
-                <a href="https://xhslink.com/m/7qRpwvQGcOn" target="_blank" title="Weverse"><i class="fas fa-heart"></i></a>
-                <a href="https://www.youtube.com/@TREASURE" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="https://x.com/treasuremembers?s=20" target="_blank" rel="noopener" title="X (Twitter)" aria-label="TREASURE 官方 X"><i class="fab fa-twitter"></i></a>
+                <a href="https://www.instagram.com/yg_treasure_official?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener" title="Instagram" aria-label="TREASURE 官方 Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="https://xhslink.com/m/7qRpwvQGcOn" target="_blank" rel="noopener" title="小红书 @SOLSTICE" aria-label="站长小红书 @SOLSTICE"><i class="fas fa-heart"></i></a>
+                <a href="https://www.youtube.com/@TREASURE" target="_blank" rel="noopener" title="YouTube" aria-label="TREASURE 官方 YouTube"><i class="fab fa-youtube"></i></a>
             </div>
             <div class="footer-divider"></div>
-            <p class="footer-copyright">© 2026 ASAHI 豚屋 · Made by xhs@SOLSTICE</p>
+            <p class="footer-copyright"><span data-i18n="footer_copyright">© 2026 ASAHI 豚屋 · Made by 小红书 @SOLSTICE</span><br><span data-i18n="footer_updated">最后更新：2026-12-29</span></p>
         </div>
     </footer>
 

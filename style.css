@@ -38,3 +38,98 @@
 .language-menu button:hover {
     background: #f5f5f5;
 }
+
+/* ===== 2026-12-29 修复追加（覆盖 index.html 内联样式） ===== */
+
+/* 播放/出处链接：主题色按钮，替代默认蓝下划线 */
+.play-link, .view-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    margin-top: 0.6rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 14px;
+    background: rgba(122, 158, 184, 0.14);
+    border: 1px solid rgba(122, 158, 184, 0.35);
+    color: #5B7A91;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+.play-link:hover, .view-link:hover {
+    background: #7A9EB8;
+    color: #fff;
+    transform: translateY(-1px);
+}
+.view-link { margin-top: 0.5rem; font-size: 0.75rem; }
+
+/* 图集标签常显（触屏也能看到） */
+.gallery-overlay { opacity: 1; }
+
+/* 板块留白收紧 */
+section { padding: 3.5rem 6%; }
+.section-header { margin-bottom: 2rem; }
+.section-photo { margin-top: 2rem; }
+.section-photo img { height: 420px; }
+.tmi-item { margin-bottom: 1rem; }
+.tmi-content { padding: 1rem 1.3rem; }
+
+/* 图片占位背景，加载时不白屏 */
+.hero-image-wrapper, .profile-photo-card, .section-photo, .gallery-item {
+    background: linear-gradient(135deg, #E8E2DC, #DCE6ED);
+}
+
+/* 同款说明文字 */
+.same-note {
+    margin-top: 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1.6;
+    color: #9BA8B4;
+}
+
+/* ===== 移动端加强（375px） ===== */
+@media (max-width: 900px) {
+    .sidebar { width: min(78vw, 280px); }
+    section { padding: 3rem 5%; }
+    .section-photo img { height: 320px; }
+    .profile-photo-card img { height: 340px; }
+}
+@media (max-width: 480px) {
+    section { padding: 2.5rem 5%; }
+    .hero-title { font-size: 1.9rem; letter-spacing: 0.05em; }
+    .hero-content { padding: 1.5rem 5% 3rem; }
+    .hero-image-wrapper { height: 42vh; }
+    .works-grid, .same-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr; }
+    .profile-info-grid { grid-template-columns: 1fr 1fr; }
+    .tmi-item { padding-left: 2.2rem; gap: 0.8rem; }
+    .tmi-content { padding: 0.9rem 1rem; }
+    footer { padding: 2.5rem 5% 1.5rem; }
+    .footer-social { gap: 0.9rem; }
+}
+
+/* 语言切换：四个按钮直接点击切换 */
+.language-switch {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.lang-btn {
+    flex: 1 1 40%;
+    background: rgba(255,255,255,.8);
+    border: 1px solid rgba(122,158,184,.35);
+    border-radius: 10px;
+    padding: 8px 4px;
+    cursor: pointer;
+    font-size: 13px;
+    color: inherit;
+    transition: background .2s, color .2s;
+}
+.lang-btn:hover { background: rgba(122,158,184,.18); }
+.lang-btn.active {
+    background: rgba(122,158,184,.85);
+    color: #fff;
+    border-color: transparent;
+}
