@@ -13,7 +13,7 @@
   "gallery_child": "小时候",
   "gallery_dance": "舞蹈直拍",
   "gallery_desc": "透过镜头，看见他眼中的世界",
-  "gallery_hint": "点击图片可放大查看，左右切换~持续更新中",
+  "gallery_hint": "点分类卡看这一类的全部照片，点照片可放大左右切换~持续更新中",
   "gallery_selfie": "日常自拍",
   "gallery_title": "关于 ASAHI 的合集",
   "hero_desc1": "欢迎来到豚屋！",
@@ -288,7 +288,6 @@
   "nav_map": "足迹地图",
   "nav_countdown": "倒计时",
   "nav_meme": "梗百科",
-  "nav_guest": "留言墙",
   "draw_title": "今日朝光卡",
   "draw_desc": "每天一张，翻开看看今天的朝光和运势签",
   "draw_front_hint": "点我翻开今日卡 🤖",
@@ -339,10 +338,6 @@
   "cd_today": "🎉 就是今天！",
   "meme_title": "朝光梗百科",
   "meme_desc": "新粉入门小词典，昵称和梗都在这里",
-  "guest_title": "粉丝留言墙",
-  "guest_desc": "给朝光和豚屋留一句话吧",
-  "guest_soon": "💌 留言墙即将开放，站长正在开通中，先去抽一张今日卡吧～",
-  "guest_note": "留言由 Cusdis 提供，发布前可能需要站长审核",
   "meme1_term": "Sahi",
   "meme1_desc": "他最喜欢的别称，粉丝和成员都常这样叫他，读作「萨希」。",
   "meme1_src": "粉丝资料整理",
@@ -381,5 +376,9 @@
   "meme12_src": "站内 TMI",
   "meme13_term": "跟僵尸打招呼",
   "meme13_desc": "进僵尸鬼屋时哼着歌、还跟僵尸打招呼，出来只淡淡说一句「很有趣」。",
-  "meme13_src": "站内 TMI"
+  "meme13_src": "站内 TMI",
+  "cat_tap_hint": "点击查看",
+  "detail_back": "返回",
+  "unit_photos": "张",
+  "unit_items": "件"
 }

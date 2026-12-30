@@ -1,14 +1,3 @@
-// ============================================================
-// ⭐ 粉丝留言墙配置（站长看这里）⭐
-// 1. 打开 https://cusdis.com 注册免费账号
-// 2. 登录后点「Add a site / 新建网站」，网站名随便填（如 allforasahi）
-// 3. 复制它给你的 App ID（一串字母数字）
-// 4. 把下面 YOUR_CUSDIS_APP_ID 换成你的 App ID（保留引号）
-// 5. 保存后重新上传 script.js，留言墙就开通啦
-// 没换之前，页面会显示「留言墙即将开放」，不会报错。
-// ============================================================
-const CUSDIS_APP_ID = "YOUR_CUSDIS_APP_ID";
-
 // 语言切换：读取 lang/{lang}.json，替换所有带 data-i18n 的文字
 
 const LANG_NAMES = {
@@ -65,21 +54,63 @@ window.addEventListener("load", () => {
     }
 });
 
-// 分类筛选（图集 / 同款共用）
-document.querySelectorAll(".filter-bar").forEach(bar => {
-    const target = bar.dataset.filterTarget;
-    bar.querySelectorAll(".filter-btn").forEach(btn => {
-        btn.addEventListener("click", () => {
-            bar.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
-            const f = btn.dataset.filter;
-            document.querySelectorAll(target).forEach(item => {
-                item.classList.toggle("hidden", f !== "all" && item.dataset.cat !== f);
-            });
+// ===== 分类封面卡 → 详细弹窗（图集 / 同款）=====
+(function () {
+    const overlays = {
+        gallery: document.getElementById("gallery-detail"),
+        same: document.getElementById("same-detail")
+    };
+    if (!overlays.gallery && !overlays.same) return;
+    const itemSel = { gallery: ".gallery-item", same: ".same-card" };
+    let openKind = null;
+
+    function openDetail(kind, cat, nameText) {
+        const ov = overlays[kind];
+        if (!ov) return;
+        let count = 0;
+        ov.querySelectorAll(itemSel[kind]).forEach(item => {
+            const show = item.dataset.cat === cat;
+            item.classList.toggle("hidden", !show);
+            if (show) { count++; item.classList.add("visible"); }
+        });
+        const title = document.getElementById(kind + "-detail-title");
+        if (title) title.textContent = nameText + " · " + count;
+        ov.classList.add("open");
+        ov.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        const body = ov.querySelector(".detail-body");
+        if (body) body.scrollTop = 0;
+        openKind = kind;
+    }
+    function closeDetail() {
+        if (!openKind) return;
+        const ov = overlays[openKind];
+        ov.classList.remove("open");
+        ov.setAttribute("aria-hidden", "true");
+        openKind = null;
+        const lb = document.getElementById("lightbox");
+        if (!lb || !lb.classList.contains("open")) document.body.style.overflow = "";
+    }
+    document.querySelectorAll("[data-open-detail]").forEach(card => {
+        card.addEventListener("click", () => {
+            const nameEl = card.querySelector(".cat-card-name");
+            openDetail(card.dataset.openDetail, card.dataset.cat, nameEl ? nameEl.textContent.trim() : "");
         });
     });
-});
+    Object.values(overlays).forEach(ov => {
+        if (!ov) return;
+        ov.querySelectorAll("[data-close-detail]").forEach(btn => btn.addEventListener("click", closeDetail));
+        ov.addEventListener("click", e => { if (e.target === ov) closeDetail(); });
+    });
+    document.addEventListener("keydown", e => {
+        if (e.key !== "Escape" || !openKind) return;
+        const lb = document.getElementById("lightbox");
+        if (lb && lb.classList.contains("open")) return; // 先关大图
+        closeDetail();
+    });
+})();
 
-// 图集大图 lightbox
+// 图集大图 lightbox（在当前打开的分类范围内切换）
 (function () {
     const box = document.getElementById("lightbox");
     if (!box) return;
@@ -94,15 +125,17 @@ document.querySelectorAll(".filter-bar").forEach(bar => {
         caption.textContent = (ov ? ov.textContent.trim() : "") + "  ·  " + (idx + 1) + " / " + list.length;
     }
     function open(item) {
-        list = Array.from(document.querySelectorAll(".gallery-item:not(.hidden)"));
+        list = Array.from(document.querySelectorAll("#gallery-detail .gallery-item:not(.hidden)"));
+        if (!list.length) list = [item];
         box.classList.add("open");
         document.body.style.overflow = "hidden";
-        show(list.indexOf(item));
+        show(Math.max(0, list.indexOf(item)));
     }
     function close() {
         box.classList.remove("open");
-        document.body.style.overflow = "";
         img.src = "";
+        const detail = document.getElementById("gallery-detail");
+        if (!detail || !detail.classList.contains("open")) document.body.style.overflow = "";
     }
     document.querySelectorAll(".gallery-item").forEach(item => {
         item.addEventListener("click", () => open(item));
@@ -263,20 +296,3 @@ document.querySelectorAll(".filter-bar").forEach(bar => {
     document.addEventListener("langchange", tick);
 })();
 
-// ===== 粉丝留言墙（Cusdis）=====
-(function () {
-    const thread = document.getElementById("cusdis_thread");
-    const soon = document.getElementById("guest-soon");
-    if (!thread) return;
-    if (!CUSDIS_APP_ID || CUSDIS_APP_ID === "YOUR_CUSDIS_APP_ID") {
-        thread.style.display = "none"; // 未配置：只显示「即将开放」提示
-        return;
-    }
-    if (soon) soon.style.display = "none";
-    thread.dataset.appId = CUSDIS_APP_ID;
-    const s = document.createElement("script");
-    s.async = true;
-    s.defer = true;
-    s.src = "https://cusdis.com/js/cusdis.es.js";
-    document.body.appendChild(s);
-})();

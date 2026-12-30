@@ -13,7 +13,7 @@
   "gallery_child": "子どもの頃",
   "gallery_dance": "ダンス直撮り",
   "gallery_desc": "レンズ越しに、彼の目に映る世界を",
-  "gallery_hint": "写真をタップで拡大、矢印で切り替え〜更新中",
+  "gallery_hint": "カテゴリカードをタップでその分類の写真全部、写真タップで拡大・切り替え〜更新中",
   "gallery_selfie": "日常セルカ",
   "gallery_title": "ASAHI コレクション",
   "hero_desc1": "朝光のおうちへようこそ！",
@@ -288,7 +288,6 @@
   "nav_map": "足跡マップ",
   "nav_countdown": "カウントダウン",
   "nav_meme": "ネタ辞典",
-  "nav_guest": "ゲストブック",
   "draw_title": "今日の朝光カード",
   "draw_desc": "1日1枚、今日の朝光とおみくじをめくってみよう",
   "draw_front_hint": "タップして今日のカードを開く 🤖",
@@ -339,10 +338,6 @@
   "cd_today": "🎉 今日です！",
   "meme_title": "朝光ネタ辞典",
   "meme_desc": "新規ファン向け、ニックネームとネタの辞典",
-  "guest_title": "ファンゲストブック",
-  "guest_desc": "朝光と豚屋に一言残そう",
-  "guest_soon": "💌 ゲストブックは近日オープン予定。まずは今日のカードを引いてみてね。",
-  "guest_note": "Cusdis提供。掲載前に管理者の承認が必要な場合があります",
   "meme1_term": "Sahi",
   "meme1_desc": "本人が好きなニックネーム。ファンもメンバーもよくこう呼ぶ。",
   "meme1_src": "ファン資料整理",
@@ -381,5 +376,9 @@
   "meme12_src": "TMIコーナーより",
   "meme13_term": "跟僵尸打招呼",
   "meme13_desc": "ゾンビのお化け屋敷で鼻歌を歌いゾンビに挨拶し、出てきて一言「面白かった」。",
-  "meme13_src": "TMIコーナーより"
+  "meme13_src": "TMIコーナーより",
+  "cat_tap_hint": "タップで見る",
+  "detail_back": "戻る",
+  "unit_photos": "枚",
+  "unit_items": "点"
 }

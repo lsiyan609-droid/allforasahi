@@ -13,7 +13,7 @@
   "gallery_child": "Childhood",
   "gallery_dance": "Dance fancams",
   "gallery_desc": "Seeing the world through his lens",
-  "gallery_hint": "Tap a photo to view it larger, swipe through with the arrows~ More coming soon",
+  "gallery_hint": "Tap a category card to see all its photos, tap a photo to enlarge and swipe~ More coming soon",
   "gallery_selfie": "Daily selfies",
   "gallery_title": "ASAHI Collections",
   "hero_desc1": "Welcome to Asahi House!",
@@ -288,7 +288,6 @@
   "nav_map": "Footprint Map",
   "nav_countdown": "Countdown",
   "nav_meme": "Meme Dictionary",
-  "nav_guest": "Guestbook",
   "draw_title": "Today’s Asahi Card",
   "draw_desc": "One card a day — flip it for today’s Asahi and fortune",
   "draw_front_hint": "Tap to flip today’s card 🤖",
@@ -339,10 +338,6 @@
   "cd_today": "🎉 It’s today!",
   "meme_title": "Asahi Meme Dictionary",
   "meme_desc": "A starter dictionary of his nicknames and memes",
-  "guest_title": "Fan Guestbook",
-  "guest_desc": "Leave a message for Asahi and this little house",
-  "guest_soon": "💌 The guestbook is opening soon — the owner is setting it up. Draw today’s card meanwhile!",
-  "guest_note": "Powered by Cusdis; comments may need the owner’s approval before appearing",
   "meme1_term": "Sahi",
   "meme1_desc": "His favorite nickname, used by fans and members alike.",
   "meme1_src": "Fan profile notes",
@@ -381,5 +376,9 @@
   "meme12_src": "From TMI section",
   "meme13_term": "跟僵尸打招呼",
   "meme13_desc": "In a zombie haunted house he hummed and greeted the zombies, then calmly said “that was fun.”",
-  "meme13_src": "From TMI section"
+  "meme13_src": "From TMI section",
+  "cat_tap_hint": "Tap to view",
+  "detail_back": "Back",
+  "unit_photos": "photos",
+  "unit_items": "items"
 }

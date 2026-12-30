@@ -13,7 +13,7 @@
   "gallery_child": "어린 시절",
   "gallery_dance": "댄스 직캠",
   "gallery_desc": "렌즈 너머, 그의 눈에 비친 세상",
-  "gallery_hint": "사진을 누르면 크게 볼 수 있어요, 화살표로 넘겨보세요~ 계속 업데이트 중",
+  "gallery_hint": "카테고리 카드를 누르면 그 분류 사진을 전부 볼 수 있고, 사진을 누르면 크게 넘겨볼 수 있어요~ 계속 업데이트 중",
   "gallery_selfie": "일상 셀카",
   "gallery_title": "ASAHI 컬렉션",
   "hero_desc1": "아사히의 집에 오신 걸 환영해요!",
@@ -288,7 +288,6 @@
   "nav_map": "발자국 지도",
   "nav_countdown": "카운트다운",
   "nav_meme": "밈 사전",
-  "nav_guest": "방명록",
   "draw_title": "오늘의 아사히 카드",
   "draw_desc": "하루 한 장, 오늘의 아사히와 운세를 뒤집어 보세요",
   "draw_front_hint": "눌러서 오늘의 카드 열기 🤖",
@@ -339,10 +338,6 @@
   "cd_today": "🎉 바로 오늘이에요!",
   "meme_title": "아사히 밈 사전",
   "meme_desc": "입덕용 닉네임과 밈 사전",
-  "guest_title": "팬 방명록",
-  "guest_desc": "아사히와 이 작은 집에 한마디 남겨 주세요",
-  "guest_soon": "💌 방명록은 곧 열릴 예정이에요. 먼저 오늘의 카드를 뽑아 보세요.",
-  "guest_note": "Cusdis 제공, 게시 전 운영자 승인이 필요할 수 있어요",
   "meme1_term": "Sahi",
   "meme1_desc": "본인이 좋아하는 별명. 팬과 멤버 모두 자주 이렇게 불러요.",
   "meme1_src": "팬 자료 정리",
@@ -381,5 +376,9 @@
   "meme12_src": "TMI 코너에서",
   "meme13_term": "跟僵尸打招呼",
   "meme13_desc": "좀비 귀신의 집에서 콧노래를 부르고 좀비에게 인사한 뒤 “재미있었다”고 담담히 말했어요.",
-  "meme13_src": "TMI 코너에서"
+  "meme13_src": "TMI 코너에서",
+  "cat_tap_hint": "눌러서 보기",
+  "detail_back": "돌아가기",
+  "unit_photos": "장",
+  "unit_items": "개"
 }

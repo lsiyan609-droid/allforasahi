@@ -655,6 +655,53 @@
         .lightbox-close { position:absolute; top:1rem; right:1rem; width:44px; height:44px; border-radius:50%; border:none; background:rgba(255,255,255,0.15); color:#fff; font-size:1.2rem; cursor:pointer; }
         @media (max-width:480px) { .gallery-grid { grid-template-columns:repeat(2,1fr); gap:0.6rem; } }
 
+
+        /* ===== 分类封面卡 + 详细弹窗（图集/同款） ===== */
+        .cat-grid { display:grid; gap:1rem; }
+        .cat-grid-gallery { grid-template-columns:repeat(3,1fr); }
+        .cat-grid-same { grid-template-columns:repeat(4,1fr); }
+        .cat-card { position:relative; border:none; padding:0; border-radius:20px; overflow:hidden; cursor:pointer; font-family:inherit; text-align:left; box-shadow:var(--shadow-soft); transition:transform .35s cubic-bezier(.4,0,.2,1),box-shadow .35s ease; background:linear-gradient(135deg,rgba(122,158,184,.25),rgba(212,181,160,.3)); }
+        .cat-card:hover { transform:translateY(-4px) scale(1.015); box-shadow:var(--shadow-hover); }
+        .cat-card:focus-visible { outline:3px solid var(--soft-blue); outline-offset:2px; }
+        .cat-grid-gallery .cat-card { aspect-ratio:4/3; }
+        .cat-card img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center top; display:block; transition:transform .6s ease; }
+        .cat-card:hover img { transform:scale(1.07); }
+        .cat-card-shade { position:absolute; inset:0; background:linear-gradient(180deg,transparent 38%,rgba(40,55,70,.72)); }
+        .cat-card-info { position:absolute; left:0; right:0; bottom:0; padding:1rem 1.1rem; display:flex; flex-direction:column; gap:.2rem; color:#fff; }
+        .cat-card-name { font-size:1.15rem; font-weight:600; letter-spacing:.04em; }
+        .cat-card-meta { font-size:.8rem; opacity:.92; }
+        .cat-card-same { aspect-ratio:1/1; display:flex; align-items:center; justify-content:center; }
+        .cat-card-icon { font-size:3.2rem; margin-bottom:3.2rem; filter:drop-shadow(0 6px 14px rgba(61,79,95,.25)); }
+        .cat-card-same .cat-card-info { color:var(--charcoal); align-items:center; text-align:center; }
+        .cat-card-same .cat-card-meta { color:var(--light-gray); opacity:1; }
+        .detail-overlay { position:fixed; inset:0; z-index:2500; background:rgba(35,48,60,.55); backdrop-filter:blur(6px); display:none; align-items:center; justify-content:center; padding:1rem; }
+        .detail-overlay.open { display:flex; animation:detailFade .25s ease; }
+        @keyframes detailFade { from { opacity:0; } to { opacity:1; } }
+        .detail-panel { background:var(--warm-white,#FBF8F4); width:min(1080px,100%); max-height:92vh; border-radius:24px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 24px 70px rgba(30,40,50,.35); animation:detailUp .3s cubic-bezier(.4,0,.2,1); }
+        @keyframes detailUp { from { opacity:0; transform:translateY(18px) scale(.98); } to { opacity:1; transform:none; } }
+        .detail-head { display:flex; align-items:center; gap:.8rem; padding:.9rem 1.1rem; border-bottom:1px solid rgba(122,158,184,.18); background:rgba(255,255,255,.75); }
+        .detail-title { flex:1; text-align:center; font-size:1.1rem; color:var(--charcoal); font-family:'Noto Serif SC',serif; letter-spacing:.05em; }
+        .detail-back { border:1px solid rgba(122,158,184,.4); background:#fff; color:var(--dusty-blue); padding:.4rem .95rem; border-radius:999px; cursor:pointer; font-family:inherit; font-size:.88rem; transition:all .2s ease; }
+        .detail-back:hover { background:var(--soft-blue); color:#fff; }
+        .detail-close { width:38px; height:38px; border-radius:50%; border:none; background:rgba(122,158,184,.15); color:var(--charcoal); cursor:pointer; font-size:1rem; flex:none; }
+        .detail-close:hover { background:rgba(122,158,184,.3); }
+        .detail-body { overflow-y:auto; padding:1.1rem; -webkit-overflow-scrolling:touch; }
+        .detail-body .gallery-grid { grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); }
+        .detail-body .same-grid { grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); }
+        @media (max-width:900px) { .cat-grid-gallery { grid-template-columns:repeat(2,1fr); } .cat-grid-same { grid-template-columns:repeat(2,1fr); } }
+        @media (max-width:560px) {
+            .cat-grid { gap:.65rem; }
+            .cat-card-name { font-size:1rem; }
+            .cat-card-info { padding:.7rem .8rem; }
+            .cat-card-icon { font-size:2.4rem; }
+            .detail-overlay { padding:0; }
+            .detail-panel { width:100%; height:100dvh; max-height:100dvh; border-radius:0; }
+            .detail-body { padding:.8rem; }
+            .detail-body .gallery-grid { grid-template-columns:repeat(2,1fr); gap:.6rem; }
+            .detail-body .same-grid { grid-template-columns:repeat(2,1fr); gap:.65rem; }
+            .detail-body .same-card { padding:1.1rem .6rem; }
+        }
+
         /* ===== 同款分享 ===== */
         .same-section { background: linear-gradient(180deg, var(--warm-white) 0%, #F0EBE5 100%); }
 
@@ -811,7 +858,7 @@
             .mobile-toggle { display: flex; }
         }
 
-        /* ===== 今日抽卡 / 足迹地图 / 倒计时 / 梗百科 / 留言墙 ===== */
+        /* ===== 今日抽卡 / 足迹地图 / 倒计时 / 梗百科 ===== */
         .draw-section { background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%); }
         .draw-wrap { display: flex; flex-direction: column; align-items: center; gap: 1.2rem; }
         .draw-card { width: min(340px, 88vw); aspect-ratio: 3/4.4; perspective: 1200px; cursor: pointer; }
@@ -860,10 +907,7 @@
         .meme-term { font-family: 'Noto Serif SC', serif; color: var(--dusty-blue); font-size: 1.02rem; font-weight: 700; margin-bottom: 0.4rem; }
         .meme-desc { color: var(--charcoal); font-size: 0.87rem; line-height: 1.75; }
         .meme-src { margin-top: 0.55rem; color: var(--light-gray); font-size: 0.72rem; }
-        .guest-section { background: linear-gradient(180deg, var(--warm-white) 0%, var(--cream) 100%); }
-        .guest-box { background: var(--glass-bg); border: 1px solid var(--glass-border); border-radius: 22px; padding: 1.6rem; box-shadow: var(--shadow-soft); }
-        .guest-soon { text-align: center; color: var(--dusty-blue); font-size: 0.95rem; padding: 1.6rem 0.5rem; line-height: 1.9; }
-        .guest-note { text-align: center; color: var(--light-gray); font-size: 0.75rem; margin-top: 0.8rem; }
+        .map-hint { text-align: center; color: var(--light-gray); font-size: 0.75rem; margin-top: 0.8rem; }
         @media (max-width: 900px) {
             .meme-grid { grid-template-columns: repeat(2, 1fr); }
             .cd-grid { grid-template-columns: 1fr; }
@@ -871,8 +915,7 @@
         @media (max-width: 560px) {
             .meme-grid { grid-template-columns: 1fr; }
             .map-node text { font-size: 17px; }
-            .guest-box { padding: 1.1rem; }
-        }
+            }
     </style>
     <link rel="stylesheet" href="style.css">
 </head>
@@ -906,7 +949,6 @@
             <li><a href="#footmap"><i class="fas fa-map-location-dot"></i> <span data-i18n="nav_map">足迹地图</span></a></li>
             <li><a href="#countdown"><i class="fas fa-hourglass-half"></i> <span data-i18n="nav_countdown">倒计时</span></a></li>
             <li><a href="#meme"><i class="fas fa-book-open"></i> <span data-i18n="nav_meme">梗百科</span></a></li>
-            <li><a href="#guestbook"><i class="fas fa-envelope-open-text"></i> <span data-i18n="nav_guest">留言墙</span></a></li>
         </ul>
 
         <div class="sidebar-footer">
@@ -1287,8 +1329,7 @@
                 <h2 class="section-title" data-i18n="gallery_title">关于 ASAHI 的合集</h2>
                 <p class="section-desc" data-i18n="gallery_desc">透过镜头，看见他眼中的世界</p>
             </div>
-            <div class="filter-bar" data-filter-target=".gallery-item"><button class="filter-btn active" data-filter="all"><span data-i18n="filter_all">全部</span> 56</button><button class="filter-btn" data-filter="selfie"><span data-i18n="gallery_cat_selfie">自拍日常</span> 11</button><button class="filter-btn" data-filter="stage"><span data-i18n="gallery_cat_stage">舞台打歌</span> 9</button><button class="filter-btn" data-filter="magazine"><span data-i18n="gallery_cat_magazine">杂志画报</span> 9</button><button class="filter-btn" data-filter="airport"><span data-i18n="gallery_cat_airport">机场私服</span> 9</button><button class="filter-btn" data-filter="concert"><span data-i18n="gallery_cat_concert">演唱会</span> 9</button><button class="filter-btn" data-filter="group"><span data-i18n="gallery_cat_group">合照</span> 9</button></div>
-<div class="gallery-grid">
+            <div class="cat-grid cat-grid-gallery"><button type="button" class="cat-card fade-in" data-open-detail="gallery" data-cat="selfie" aria-haspopup="dialog"><img src="gallery/selfie-01.jpg" alt="ASAHI 自拍日常" loading="lazy" decoding="async"><span class="cat-card-shade"></span><span class="cat-card-info"><span class="cat-card-name" data-i18n="gallery_cat_selfie">自拍日常</span><span class="cat-card-meta">11 <span data-i18n="unit_photos">张</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card fade-in" data-open-detail="gallery" data-cat="stage" aria-haspopup="dialog"><img src="gallery/stage-01.jpg" alt="ASAHI 舞台打歌" loading="lazy" decoding="async"><span class="cat-card-shade"></span><span class="cat-card-info"><span class="cat-card-name" data-i18n="gallery_cat_stage">舞台打歌</span><span class="cat-card-meta">9 <span data-i18n="unit_photos">张</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card fade-in" data-open-detail="gallery" data-cat="magazine" aria-haspopup="dialog"><img src="gallery/magazine-01.jpg" alt="ASAHI 杂志画报" loading="lazy" decoding="async"><span class="cat-card-shade"></span><span class="cat-card-info"><span class="cat-card-name" data-i18n="gallery_cat_magazine">杂志画报</span><span class="cat-card-meta">9 <span data-i18n="unit_photos">张</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card fade-in" data-open-detail="gallery" data-cat="airport" aria-haspopup="dialog"><img src="gallery/airport-01.jpg" alt="ASAHI 机场私服" loading="lazy" decoding="async"><span class="cat-card-shade"></span><span class="cat-card-info"><span class="cat-card-name" data-i18n="gallery_cat_airport">机场私服</span><span class="cat-card-meta">9 <span data-i18n="unit_photos">张</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card fade-in" data-open-detail="gallery" data-cat="concert" aria-haspopup="dialog"><img src="gallery/concert-01.jpg" alt="ASAHI 演唱会" loading="lazy" decoding="async"><span class="cat-card-shade"></span><span class="cat-card-info"><span class="cat-card-name" data-i18n="gallery_cat_concert">演唱会</span><span class="cat-card-meta">9 <span data-i18n="unit_photos">张</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card fade-in" data-open-detail="gallery" data-cat="group" aria-haspopup="dialog"><img src="gallery/group-01.jpg" alt="ASAHI 合照" loading="lazy" decoding="async"><span class="cat-card-shade"></span><span class="cat-card-info"><span class="cat-card-name" data-i18n="gallery_cat_group">合照</span><span class="cat-card-meta">9 <span data-i18n="unit_photos">张</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button></div><div class="detail-overlay" id="gallery-detail" role="dialog" aria-modal="true" aria-hidden="true"><div class="detail-panel"><div class="detail-head"><button type="button" class="detail-back" data-close-detail>← <span data-i18n="detail_back">返回</span></button><h3 class="detail-title" id="gallery-detail-title"></h3><button type="button" class="detail-close" data-close-detail aria-label="close">✕</button></div><div class="detail-body"><div class="gallery-grid">
 <div class="gallery-item fade-in" data-cat="selfie"><img src="gallery/selfie-01.jpg" alt="ASAHI 自拍日常" loading="lazy" decoding="async"><div class="gallery-overlay"><span data-i18n="gallery_cat_selfie">自拍日常</span> · Weverse</div></div>
 <div class="gallery-item fade-in" data-cat="selfie"><img src="gallery/selfie-02.jpg" alt="ASAHI 自拍日常" loading="lazy" decoding="async"><div class="gallery-overlay"><span data-i18n="gallery_cat_selfie">自拍日常</span> · Weverse</div></div>
 <div class="gallery-item fade-in" data-cat="selfie"><img src="gallery/selfie-03.jpg" alt="ASAHI 自拍日常" loading="lazy" decoding="async"><div class="gallery-overlay"><span data-i18n="gallery_cat_selfie">自拍日常</span></div></div>
@@ -1345,8 +1386,8 @@
 <div class="gallery-item fade-in" data-cat="group"><img src="gallery/group-07.jpg" alt="ASAHI 合照" loading="lazy" decoding="async"><div class="gallery-overlay"><span data-i18n="gallery_cat_group">合照</span> · TREASURE</div></div>
 <div class="gallery-item fade-in" data-cat="group"><img src="gallery/group-08.jpg" alt="ASAHI 合照" loading="lazy" decoding="async"><div class="gallery-overlay"><span data-i18n="gallery_cat_group">合照</span> · YG TREASURE</div></div>
 <div class="gallery-item fade-in" data-cat="group"><img src="gallery/group-09.jpg" alt="ASAHI 合照" loading="lazy" decoding="async"><div class="gallery-overlay"><span data-i18n="gallery_cat_group">合照</span></div></div>
-</div>
-<p class="gallery-hint" data-i18n="gallery_hint">点击图片可放大查看，左右切换~持续更新中</p>
+</div></div></div></div>
+            <p class="gallery-hint" data-i18n="gallery_hint">点分类卡看这一类的全部照片，点照片可放大左右切换~持续更新中</p>
         </section>
 
 
@@ -1365,8 +1406,7 @@
                 <p class="section-label">Favorites</p>
                 <h2 class="section-title" data-i18n="same_title">同款分享</h2><p class="section-desc" data-i18n="same_desc">那些陪伴他创作与生活的事物</p>
             </div>
-            <div class="filter-bar" data-filter-target=".same-card"><button class="filter-btn active" data-filter="all"><span data-i18n="filter_all">全部</span> 24</button><button class="filter-btn" data-filter="fashion"><span data-i18n="same_cat_fashion">服饰鞋包</span> 8</button><button class="filter-btn" data-filter="care"><span data-i18n="same_cat_care">香水个护</span> 6</button><button class="filter-btn" data-filter="digital"><span data-i18n="same_cat_digital">数码相机</span> 7</button><button class="filter-btn" data-filter="accessory"><span data-i18n="same_cat_accessory">配饰周边</span> 3</button></div>
-<div class="same-grid">
+            <div class="cat-grid cat-grid-same"><button type="button" class="cat-card cat-card-same fade-in" data-open-detail="same" data-cat="fashion" aria-haspopup="dialog"><span class="cat-card-icon">👕</span><span class="cat-card-info"><span class="cat-card-name" data-i18n="same_cat_fashion">服饰鞋包</span><span class="cat-card-meta">8 <span data-i18n="unit_items">件</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card cat-card-same fade-in" data-open-detail="same" data-cat="care" aria-haspopup="dialog"><span class="cat-card-icon">🧴</span><span class="cat-card-info"><span class="cat-card-name" data-i18n="same_cat_care">香水个护</span><span class="cat-card-meta">6 <span data-i18n="unit_items">件</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card cat-card-same fade-in" data-open-detail="same" data-cat="digital" aria-haspopup="dialog"><span class="cat-card-icon">📷</span><span class="cat-card-info"><span class="cat-card-name" data-i18n="same_cat_digital">数码相机</span><span class="cat-card-meta">7 <span data-i18n="unit_items">件</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button><button type="button" class="cat-card cat-card-same fade-in" data-open-detail="same" data-cat="accessory" aria-haspopup="dialog"><span class="cat-card-icon">🕶️</span><span class="cat-card-info"><span class="cat-card-name" data-i18n="same_cat_accessory">配饰周边</span><span class="cat-card-meta">3 <span data-i18n="unit_items">件</span> · <span data-i18n="cat_tap_hint">点击查看</span> →</span></span></button></div><div class="detail-overlay" id="same-detail" role="dialog" aria-modal="true" aria-hidden="true"><div class="detail-panel"><div class="detail-head"><button type="button" class="detail-back" data-close-detail>← <span data-i18n="detail_back">返回</span></button><h3 class="detail-title" id="same-detail-title"></h3><button type="button" class="detail-close" data-close-detail aria-label="close">✕</button></div><div class="detail-body"><div class="same-grid">
                 <div class="same-card fade-in" data-cat="digital">
                     <div class="same-icon">📹</div>
                     <h3 class="same-name" data-i18n="same1_name">Sony WX5</h3>
@@ -1417,6 +1457,7 @@
                 </div>
             <div class="same-card fade-in" data-cat="fashion"><div class="same-icon">👟</div><h3 class="same-name" data-i18n="same9_name">Umbro × ASAHI CLEAT 酒红</h3><p class="same-category" data-i18n="same9_cat">联名鞋 · 2026</p><p class="same-note" data-i18n="same9_note">他亲自参与设计、最推荐的一件，足球钉鞋轮廓改日常球鞋</p></div><div class="same-card fade-in" data-cat="fashion"><div class="same-icon">🧥</div><h3 class="same-name" data-i18n="same10_name">Umbro × ASAHI 格纹防风夹克 绿</h3><p class="same-category" data-i18n="same10_cat">联名服饰 · 2026</p><p class="same-note" data-i18n="same10_note">专访中他说最喜欢的绿色格纹夹克 look</p></div><div class="same-card fade-in" data-cat="care"><div class="same-icon">🧴</div><h3 class="same-name" data-i18n="same11_name">Miller et Bertaux #1 Parfum Trouvé</h3><p class="same-category" data-i18n="same11_cat">香水 · 2026</p><p class="same-note" data-i18n="same11_note">晚间 routine 介绍：天冷后开始用的木质调香水</p></div><div class="same-card fade-in" data-cat="care"><div class="same-icon">🧴</div><h3 class="same-name" data-i18n="same12_name">Aēsop Above Us, Steorra</h3><p class="same-category" data-i18n="same12_cat">香水 · 2026</p><p class="same-note" data-i18n="same12_note">包里常备，和妈妈一起去买的烟熏木质香</p></div><div class="same-card fade-in" data-cat="digital"><div class="same-icon">📷</div><h3 class="same-name" data-i18n="same13_name">Canon AE-1</h3><p class="same-category" data-i18n="same13_cat">胶片机 · 本人确认</p><p class="same-note" data-i18n="same13_note">他在 Weverse 回复粉丝确认用它拍的照片</p></div><div class="same-card fade-in" data-cat="digital"><div class="same-icon">📷</div><h3 class="same-name" data-i18n="same14_name">Contax T2</h3><p class="same-category" data-i18n="same14_cat">胶片机 · 本人确认</p><p class="same-note" data-i18n="same14_note">同样是他本人确认的胶片机</p></div><div class="same-card fade-in" data-cat="fashion"><div class="same-icon">👜</div><h3 class="same-name" data-i18n="same15_name">Saint Laurent 皮托特包</h3><p class="same-category" data-i18n="same15_cat">包 · 2025–2026</p><p class="same-note" data-i18n="same15_note">他说最近买的皮托特什么都能装（确切款名粉丝辨认）</p></div><div class="same-card fade-in" data-cat="digital"><div class="same-icon">🎧</div><h3 class="same-name" data-i18n="same16_name">Nothing Headphone (1) 白色</h3><p class="same-category" data-i18n="same16_cat">耳机 · 粉丝辨认</p><p class="same-note" data-i18n="same16_note">2025 年机场照头戴的白色头戴式耳机</p></div><div class="same-card fade-in" data-cat="accessory"><div class="same-icon">🩴</div><h3 class="same-name" data-i18n="same17_name">Crocs × TREASURE Jibbitz 机器人款</h3><p class="same-category" data-i18n="same17_cat">鞋饰 · 团体代言</p><p class="same-note" data-i18n="same17_note">2025 年发售，他亲自设计的机器人 Jibbitz</p></div><div class="same-card fade-in" data-cat="fashion"><div class="same-icon">👕</div><h3 class="same-name" data-i18n="same18_name">UNIQLO UT ONE PIECE</h3><p class="same-category" data-i18n="same18_cat">服饰 · 代言拍摄 2025</p><p class="same-note" data-i18n="same18_note">与 JUNKYU 以队长身份为 UNIQLO UT 拍摄时穿着</p></div><div class="same-card fade-in" data-cat="digital"><div class="same-icon">🎧</div><h3 class="same-name" data-i18n="same19_name">AirPods Pro（第 3 代）</h3><p class="same-category" data-i18n="same19_cat">耳机 · 2026</p><p class="same-note" data-i18n="same19_note">ELLE 翻包里出现的耳机</p></div><div class="same-card fade-in" data-cat="care"><div class="same-icon">💄</div><h3 class="same-name" data-i18n="same20_name">曼秀雷敦 Premium 润唇膏</h3><p class="same-category" data-i18n="same20_cat">润唇膏 · 2026</p><p class="same-note" data-i18n="same20_note">包里常备，他称是稍微好一点的那支</p></div><div class="same-card fade-in" data-cat="care"><div class="same-icon">✨</div><h3 class="same-name" data-i18n="same21_name">dAlba 护发香氛精华</h3><p class="same-category" data-i18n="same21_cat">护发 · 2026</p><p class="same-note" data-i18n="same21_note">晚间 routine 每晚用，发型师送的</p></div><div class="same-card fade-in" data-cat="care"><div class="same-icon">🕯️</div><h3 class="same-name" data-i18n="same22_name">Aēsop Aromatic Incense</h3><p class="same-category" data-i18n="same22_cat">线香 · 2026</p><p class="same-note" data-i18n="same22_note">晚间 routine 里的 Aēsop 线香</p></div><div class="same-card fade-in" data-cat="fashion"><div class="same-icon">🎒</div><h3 class="same-name" data-i18n="same23_name">PORTER Heat Shoulder Bag</h3><p class="same-category" data-i18n="same23_cat">包 · 粉丝辨认</p><p class="same-note" data-i18n="same23_note">2025 年机场私服辨认的 PORTER 肩包</p></div><div class="same-card fade-in" data-cat="fashion"><div class="same-icon">🥾</div><h3 class="same-name" data-i18n="same24_name">Ann Demeulemeester Alec Boots</h3><p class="same-category" data-i18n="same24_cat">靴子 · 粉丝辨认</p><p class="same-note" data-i18n="same24_note">2025 年机场私服辨认的靴子</p></div>
             </div>
+        </div></div></div>
         </section>
 
         <!-- 今日抽卡 -->
@@ -1455,7 +1496,7 @@
                     <polyline points="120,300 300,190 470,120 640,215 800,110 905,300" fill="none" stroke="#7A9EB8" stroke-width="3" stroke-dasharray="8 8" stroke-linecap="round"></polyline>
                     <g class="map-node" data-node="1" tabindex="0" role="button"><circle cx="120" cy="300" r="26"></circle><text class="map-emoji" x="120" y="306">🍊</text><text x="120" y="348" data-i18n="map1_place">大阪</text></g><g class="map-node" data-node="2" tabindex="0" role="button"><circle cx="300" cy="190" r="26"></circle><text class="map-emoji" x="300" y="196">💎</text><text x="300" y="238" data-i18n="map2_place">首尔</text></g><g class="map-node" data-node="3" tabindex="0" role="button"><circle cx="470" cy="120" r="26"></circle><text class="map-emoji" x="470" y="126">🌸</text><text x="470" y="168" data-i18n="map3_place">日本</text></g><g class="map-node" data-node="4" tabindex="0" role="button"><circle cx="640" cy="215" r="26"></circle><text class="map-emoji" x="640" y="221">🏟️</text><text x="640" y="263" data-i18n="map4_place">大阪 · 京瓷巨蛋</text></g><g class="map-node" data-node="5" tabindex="0" role="button"><circle cx="800" cy="110" r="26"></circle><text class="map-emoji" x="800" y="116">🗽</text><text x="800" y="158" data-i18n="map5_place">纽约</text></g><g class="map-node" data-node="6" tabindex="0" role="button"><circle cx="905" cy="300" r="26"></circle><text class="map-emoji" x="905" y="306">🌍</text><text x="905" y="348" data-i18n="map6_place">世界巡演</text></g>
                 </svg>
-                <p class="guest-note" data-i18n="map_hint">👆 点上面的节点看故事</p>
+                <p class="map-hint" data-i18n="map_hint">👆 点上面的节点看故事</p>
                 <div class="map-story" data-story="1"><h3 data-i18n="map1_place">大阪</h3><p class="map-date" data-i18n="map1_date">2001.08.20 · 出生地</p><p data-i18n="map1_story">滨田朝光出生于日本大阪，是个爱踢足球的大阪少年，连续颠球纪录 1000 次。</p></div><div class="map-story" data-story="2" style="display:none"><h3 data-i18n="map2_place">首尔</h3><p class="map-date" data-i18n="map2_date">2020.08.07 · 出道</p><p data-i18n="map2_story">在首尔随 TREASURE 正式出道，主打歌 BOY；2022 年首场单独演唱会 TRACE 也在首尔举行。</p></div><div class="map-story" data-story="3" style="display:none"><h3 data-i18n="map3_place">日本</h3><p class="map-date" data-i18n="map3_date">2021.03.31 · 日本出道</p><p data-i18n="map3_story">TREASURE 在日本正式出道，朝光把在韩国追的梦带回了家乡的舞台。</p></div><div class="map-story" data-story="4" style="display:none"><h3 data-i18n="map4_place">大阪 · 京瓷巨蛋</h3><p class="map-date" data-i18n="map4_date">2023.01.28 · 家乡巨蛋首演</p><p data-i18n="map4_story">第一次登上家乡大阪的京瓷巨蛋，他说那天感动得哭了出来；之后 2024 年、2026 年又多次回到这里。</p></div><div class="map-story" data-story="5" style="display:none"><h3 data-i18n="map5_place">纽约</h3><p class="map-date" data-i18n="map5_date">2025.04.06 · 美国巡演开启</p><p data-i18n="map5_story">首次美国巡演 SPECIAL MOMENT 从纽约开启，朝光的音乐走到了大洋彼岸。</p></div><div class="map-story" data-story="6" style="display:none"><h3 data-i18n="map6_place">世界巡演</h3><p class="map-date" data-i18n="map6_date">2025.10.10 · PULSE ON 开启</p><p data-i18n="map6_story">PULSE ON 巡演开启，2026 年 2 月在京瓷巨蛋迎来日本终场——从大阪出发，又回到大阪。</p></div>
             </div>
         </section>
@@ -1475,20 +1516,6 @@
             <div class="meme-grid"><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme1_term">Sahi</p><p class="meme-desc" data-i18n="meme1_desc">他最喜欢的别称，粉丝和成员都常这样叫他，读作「萨希」。</p><p class="meme-src">— <span data-i18n="meme1_src">粉丝资料整理</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme2_term">机器人 🤖</p><p class="meme-desc" data-i18n="meme2_desc">因为安静内向、表情少，被叫作 Robot；他的代表 emoji 就是 🤖，TRUZ 角色 Hi-kun 也是个小机器人。</p><p class="meme-src">— <span data-i18n="meme2_src">粉丝资料整理</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme3_term">Arthur</p><p class="meme-desc" data-i18n="meme3_desc">他的英文名，粉丝写英文信、做应援牌时常用。</p><p class="meme-src">— <span data-i18n="meme3_src">粉丝资料整理</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme4_term">Hi-kun</p><p class="meme-desc" data-i18n="meme4_desc">他的 LINE FRIENDS TRUZ 角色，一只小机器人，和「机器人」梗是一套的。</p><p class="meme-src">— <span data-i18n="meme4_src">官方角色</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme5_term">Jo Kwang（朝光）</p><p class="meme-desc" data-i18n="meme5_desc">资料里记载的韩文名叫法，队长 Jihoon 也这样叫过他。</p><p class="meme-src">— <span data-i18n="meme5_src">粉丝资料整理</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme6_term">萨 / 萨萨 / 小光</p><p class="meme-desc" data-i18n="meme6_desc">中文粉丝圈常用昵称，「萨」取自 ASAHI 的音，「小光」取自朝光。</p><p class="meme-src">— <span data-i18n="meme6_src">粉丝常用</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme7_term">Sweat Robot</p><p class="meme-desc" data-i18n="meme7_desc">他自述的三个关键词之一，另外两个是 Music is Everything 和 R&B。</p><p class="meme-src">— <span data-i18n="meme7_src">粉丝资料整理</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme8_term">예술작품（艺术作品）</p><p class="meme-desc" data-i18n="meme8_desc">他最喜欢的韩语词，意思是「艺术作品」，很朝光。</p><p class="meme-src">— <span data-i18n="meme8_src">粉丝资料整理</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme9_term">每10分钟涂润唇膏</p><p class="meme-desc" data-i18n="meme9_desc">赶行程必带润唇膏，约每 10 分钟涂一次，是粉丝熟知的习惯梗。</p><p class="meme-src">— <span data-i18n="meme9_src">站内 TMI</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme10_term">费南雪</p><p class="meme-desc" data-i18n="meme10_desc">他最近迷上的食物，粉丝探店打卡时常点同款。</p><p class="meme-src">— <span data-i18n="meme10_src">站内兴趣爱好</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme11_term">颠球1000次</p><p class="meme-desc" data-i18n="meme11_desc">大阪足球少年的纪录：连续颠球 1000 次。</p><p class="meme-src">— <span data-i18n="meme11_src">站内兴趣爱好</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme12_term">早起担当</p><p class="meme-desc" data-i18n="meme12_desc">宿舍里每天挨个叫醒弟弟们，其中庭焕最难叫醒。</p><p class="meme-src">— <span data-i18n="meme12_src">站内 TMI</span></p></div><div class="meme-card fade-in"><p class="meme-term" data-i18n="meme13_term">跟僵尸打招呼</p><p class="meme-desc" data-i18n="meme13_desc">进僵尸鬼屋时哼着歌、还跟僵尸打招呼，出来只淡淡说一句「很有趣」。</p><p class="meme-src">— <span data-i18n="meme13_src">站内 TMI</span></p></div></div>
         </section>
 
-        <!-- 粉丝留言墙（Cusdis，配置见 script.js 顶部 CUSDIS_APP_ID） -->
-        <section class="guest-section" id="guestbook">
-            <div class="section-header fade-in"><p class="section-label">Guestbook</p><h2 class="section-title" data-i18n="guest_title">粉丝留言墙</h2><p class="section-desc" data-i18n="guest_desc">给朝光和豚屋留一句话吧</p></div>
-            <div class="guest-box fade-in">
-                <div class="guest-soon" id="guest-soon" data-i18n="guest_soon">💌 留言墙即将开放，站长正在开通中，先去抽一张今日卡吧～</div>
-                <div id="cusdis_thread"
-                     data-host="https://cusdis.com"
-                     data-app-id="YOUR_CUSDIS_APP_ID"
-                     data-page-id="allforasahi-guestbook"
-                     data-page-url="https://allforasahi.top/"
-                     data-page-title="ASAHI 豚屋 · 粉丝留言墙"></div>
-                <p class="guest-note" data-i18n="guest_note">留言由 Cusdis 提供，发布前可能需要站长审核</p>
-            </div>
-        </section>
 
     </div>
 
